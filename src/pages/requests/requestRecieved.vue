@@ -10,14 +10,14 @@
             </header>
             <base-spinner v-if="isLoading"></base-spinner>
             <ul v-else-if="hasReq">
-                <base-card>
+                
                     <req-item
                         v-for="request in recievedRequests"
                         :key="request.id"
                         :email="request.email"
                         :message="request.message"
                     ></req-item>
-                </base-card>
+                
             </ul>
             <h3 v-else>No Requests</h3>
         </base-card>

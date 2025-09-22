@@ -9,8 +9,8 @@ export default {
             description: data.description,
             areas: data.areas
         }
-
-        const response = await fetch(`https://vue-http-demo-144d7-default-rtdb.firebaseio.com/coaches/${userId}.json`, {
+        const token = context.rootGetters.token
+        const response = await fetch(`https://vue-http-demo-144d7-default-rtdb.firebaseio.com/coaches/${userId}.json?auth=` + token, {
             method: 'PUT',
             body: JSON.stringify(coachdata)
 
@@ -32,7 +32,7 @@ export default {
         }
         const coaches = []
         for (const key in responseData) {
-          
+
             const coach = {
                 id: key,
                 firstName: responseData[key].firstName,
@@ -43,7 +43,7 @@ export default {
             }
             coaches.push(coach)
         }
-        
+
         context.commit('setCoaches', coaches)
     }
 

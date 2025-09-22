@@ -1,14 +1,32 @@
 <template>
     <the-header></the-header>
     <router-view></router-view>
+   
 </template>
 
 <script>
 import TheHeader from './Components/Layout/TheHeader.vue';
+
 export default {
     components: {
         TheHeader,
+       
     },
+    created(){
+        this.$store.dispatch('autoLogin')
+    },
+    computed:{
+        didAutoLogout(){
+            return this.$store.getters.didAutoLogout
+        }
+    },
+    watch:{
+        didAutoLogout(curValue,oldValue){
+            if(curValue && curValue!=oldValue){
+                this.$router.replace('/coaches')
+            }
+        }
+    }
 };
 </script>
 

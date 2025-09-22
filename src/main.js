@@ -1,4 +1,4 @@
-import { createApp } from 'vue';
+import { createApp, defineAsyncComponent } from 'vue';
 import router from './router';
 import App from './App.vue'
 import store from './store/store';
@@ -6,7 +6,9 @@ import baseCard from './Components/ui/baseCard.vue'
 import baseButton from './Components/ui/baseButton.vue'
 import baseBadge from './Components/ui/baseBadge.vue'
 import loadingSpinner from './Components/ui/loadingSpinner.vue'
-import baseDialog from './Components/ui/BaseDialog.vue'
+// import baseDialog from './Components/ui/BaseDialog.vue'
+
+const baseDialog =defineAsyncComponent(()=>import('./Components/ui/BaseDialog.vue'))
 
 
 const app=createApp(App)

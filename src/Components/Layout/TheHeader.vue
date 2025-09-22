@@ -3,13 +3,33 @@
         <nav>
             <h1><router-link to="/"> Find a coach </router-link></h1>
             <li><router-link to="/coaches"> Coaches </router-link></li>
-            <li><router-link to="/request"> Requests </router-link></li>
+            <li v-if="isLoggedIn"><router-link to="/request"> Requests </router-link></li>
+            <li v-else><router-link to="/auth">Login</router-link></li>
+            <li><base-button v-if="isLoggedIn" @click="logoutUser">LogOut</base-button></li>
         </nav>
     </header>
 </template>
 
+
+<script>
+import baseButton from '../ui/baseButton.vue'
+export default {
+    components: { baseButton },
+    computed:{
+        isLoggedIn(){
+            return this.$store.getters.isAuthenticated
+        }
+    },
+    methods:{
+        logoutUser(){
+            this.$store.dispatch('logout')
+            this.$router.replace('/auth')
+        }
+    }
+}
+</script>
 <style scoped>
-header {
+header { 
     width: 100%;
     height: 5rem;
     background-color: #3d008d;

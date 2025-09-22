@@ -1,9 +1,9 @@
 <template>
     <li>
         <div>
-            <a :href="emailLink">{{email}} </a>
+            <a :href="emailLink"> Email: {{email}} </a>
         </div>
-        <p>{{message}}</p>
+        <p> Message: {{message}}</p>
     </li>
 </template>
 
@@ -19,3 +19,13 @@ computed:{
 }
 }
 </script>
+
+<style scoped>
+li{
+    border:1px solid rgb(129, 124, 124);
+    margin: 2px;
+    text-align: center;
+    padding-top: 13px;
+    border-radius: 13px;
+}
+</style>

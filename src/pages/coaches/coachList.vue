@@ -12,7 +12,8 @@
                     >Refresh</base-button
                 >
 
-                <base-button link to="/register" v-if="!isCoach && !isLoading">
+                <base-button link to="/auth?redirect=register" v-if="!isLoggedIn">Login to Register As a coach</base-button>
+                <base-button link to="/register" v-if="isLoggedIn && !isCoach && !isLoading">
                     Coach Registration</base-button
                 >
             </div>
@@ -51,6 +52,9 @@ export default {
         };
     },
     computed: {
+        isLoggedIn(){
+            return this.$store.getters.isAuthenticated
+        },
         filterCoaches() {
             const coaches = this.$store.getters['coaches/coaches'];
             console.log('coaches', coaches);

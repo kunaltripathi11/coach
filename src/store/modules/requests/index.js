@@ -12,8 +12,8 @@ export default {
         addRequests(state, payload) {
             state.requests.push(payload)
         },
-        setRequests(state,payload){
-            state.requests=payload
+        setRequests(state, payload) {
+            state.requests = payload
         }
 
 
@@ -35,6 +35,7 @@ export default {
                 email: payload.email,
                 message: payload.message
             }
+
             const response = await fetch(`https://vue-http-demo-144d7-default-rtdb.firebaseio.com/requests/${payload.coachId}.json`,
                 {
 
@@ -52,29 +53,32 @@ export default {
             newRequest.coachId = payload.coachId
 
             context.commit('addRequests', newRequest)
-        }
-    },
-    async fetchRequests(context) {
-        const coachId = context.rootGetters.userId
-        const response = await fetch(`https://vue-http-demo-144d7-default-rtdb.firebaseio.com/requests/${coachId}.json`)
-    
-        const responseData=await response.json();
-        if (!response.ok) {
+        },
+
+        async fetchRequests(context) {
+            const token=context.rootGetters.token
+            const coachId = context.rootGetters.userId
+            const response = await fetch(`https://vue-http-demo-144d7-default-rtdb.firebaseio.com/requests/${coachId}.json?auth=`+token)
+
+            const responseData = await response.json();
+          
+            if (!response.ok) {
                 throw new Error(responseData.message || "Failed to fetch")
             }
-        const requests=[]
-        for(const key in responseData){
-            const request={
-                id:key,
-                coachId:coachId,
-                email:responseData[key].email,
-                message:responseData[key].message
+            const requests = []
+            for (const key in responseData) {
+                const request = {
+                    id: key,
+                    coachId: coachId,
+                    email: responseData[key].email,
+                    message: responseData[key].message
 
+                }
+               
+                requests.push(request)
             }
-            console.log(request);
-            requests.push(request)
+            context.commit('setRequests', requests)
         }
-        context.commit('setRequests',requests)
-    }
+    },
 
 }
